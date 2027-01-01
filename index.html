@@ -38,6 +38,10 @@ h1 span{color:var(--steel)}
 .bubble{position:relative;background:#fff;border:1px solid #a9d3e8;border-radius:16px;padding:14px 18px;box-shadow:var(--sh)}
 .bubble::before{content:"";position:absolute;left:-8px;top:50%;width:14px;height:14px;margin-top:-7px;background:#fff;border:solid #a9d3e8;border-width:0 0 1px 1px;transform:rotate(45deg)}
 .bubble b{display:block;color:#0a6f9d;font-size:13px}
+#stepNo{font-weight:500;color:var(--soft)}
+#go{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:0 18px;border-radius:999px;background:var(--steel);color:#fff;font-weight:600;font-size:14px;text-decoration:none}#go:hover{background:#0b5a7d}
+.now{animation:now 1.6s ease-in-out infinite}
+@keyframes now{50%{box-shadow:0 0 0 6px rgba(18,144,200,.28)}}
 .bubble p{font-size:15px;color:var(--ink)}
 .steps section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:var(--sh)}
 .steps section+section{margin-top:20px}
@@ -89,7 +93,7 @@ footer .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 28px;justify
 footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}
 footer a{color:#fff;padding:6px 0}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);padding-top:28px}.intro{display:contents}h1{margin:0}.layout{gap:20px}.guide{position:sticky;top:76px;z-index:4;grid-template-columns:44px 1fr;gap:16px}.guide img{width:44px;height:44px}.bubble{padding:10px 14px}.bubble b{display:none}.bubble p{font-size:14px;line-height:1.45}html{scroll-padding-top:164px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.now{box-shadow:0 0 0 4px rgba(18,144,200,.35)}}
 </style>
 <style>
 /* Poppins (SIL Open Font License), çevrimdışı çalışsın diye gömülü */
@@ -113,7 +117,7 @@ footer a{color:#fff;padding:6px 0}
 <div class="intro">
 <h1>Ürün fotoğrafından <span>reklam videosuna</span></h1>
 <div class="guide"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CjwhLS0gR8O2emPDvCAoc2FkZSBpa29uLCAyMDI2LTEyLTA3KToga295dSBrw7xyZSArIHBhcmxheWFuIGhhbGthICsgaWtpIGfDtnouIFJlbms6IEtvem1payBNYXZpLiAtLT4KPGRlZnM+CiA8cmFkaWFsR3JhZGllbnQgaWQ9Imt1cmUiIGN4PSI1MCUiIGN5PSI0MiUiIHI9IjYyJSI+CiAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTQyMjJlIi8+CiAgPHN0b3Agb2Zmc2V0PSIuNyIgc3RvcC1jb2xvcj0iIzA3MGYxNiIvPgogIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAzMDgwYyIvPgogPC9yYWRpYWxHcmFkaWVudD4KIDxyYWRpYWxHcmFkaWVudCBpZD0iZ296IiBjeD0iNTAlIiBjeT0iNDUlIiByPSI2MCUiPgogIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogIDxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjZWFmNmZmIi8+CiAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWZkNGY3Ii8+CiA8L3JhZGlhbEdyYWRpZW50PgogPGZpbHRlciBpZD0iaXNpbHRpIiB4PSItNDAlIiB5PSItNDAlIiB3aWR0aD0iMTgwJSIgaGVpZ2h0PSIxODAlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIzLjIiLz48L2ZpbHRlcj4KIDxmaWx0ZXIgaWQ9ImdveklzaWx0aSIgeD0iLTgwJSIgeT0iLTEyMCUiIHdpZHRoPSIyNjAlIiBoZWlnaHQ9IjM0MCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjIuNiIvPjwvZmlsdGVyPgo8L2RlZnM+CjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjUwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1NmI0ZWMiIHN0cm9rZS13aWR0aD0iNiIgb3BhY2l0eT0iLjU1IiBmaWx0ZXI9InVybCgjaXNpbHRpKSIvPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0OCIgZmlsbD0idXJsKCNrdXJlKSIvPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGZjYWYyIiBzdHJva2Utd2lkdGg9IjIuNiIvPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDYiIHN0cm9rZS13aWR0aD0iMSIvPgo8Zz4KIDxnIGZpbGw9IiM3Y2M2ZjUiIG9wYWNpdHk9Ii45IiBmaWx0ZXI9InVybCgjZ296SXNpbHRpKSI+CiAgPGVsbGlwc2UgY3g9IjQ0IiBjeT0iNjAiIHJ4PSIxMiIgcnk9IjciLz4KICA8ZWxsaXBzZSBjeD0iNzYiIGN5PSI2MCIgcng9IjEyIiByeT0iNyIvPgogPC9nPgogPGcgZmlsbD0idXJsKCNnb3opIj4KICA8ZWxsaXBzZSBjeD0iNDQiIGN5PSI2MCIgcng9IjEwLjUiIHJ5PSI1LjYiLz4KICA8ZWxsaXBzZSBjeD0iNzYiIGN5PSI2MCIgcng9IjEwLjUiIHJ5PSI1LjYiLz4KIDwvZz4KPC9nPgo8L3N2Zz4K" alt="">
-<div class="bubble"><b>Gözcü</b><p id="guide" aria-live="polite"></p></div></div>
+<div class="bubble"><b>Gözcü <span id="stepNo"></span></b><p id="guide" aria-live="polite"></p><a id="go" target="_blank" rel="noopener" hidden></a></div></div>
 </div>
 <div class="steps">
 <section>
@@ -228,9 +232,17 @@ footer a{color:#fff;padding:6px 0}
 const $=id=>document.getElementById(id);
 // Arayüz dili. Yeni bir metin eklenince İngilizcesi de buraya yazılır. Promptlar her iki dilde de İngilizcedir.
 const EN={
+"Merhaba, ben Gözcü. Ürününün fotoğraflarını ekle, gerisini adım adım anlatacağım.": "Hi, I'm Gözcü. Add photos of your product and I'll walk you through the rest.",
+"Güzel. Varsa bir iki açı daha ekle, sonra ürününün adını yaz.": "Nice. Add one or two more angles if you have them, then name your product.",
+"Açılar doğru mu, bak. Yanlışsa fotoğrafı sürükle. Sonra ürününün adını yaz.": "Check the angles and drag a photo if one is wrong. Then name your product.",
+"Ne istediğini seç, sonra promptu yaz.": "Choose what you want, then write the prompt.",
+"Şimdi promptu kopyala.": "Now copy the prompt.",
+"Gemini'yi aç. Promptu yapıştır, aynı fotoğrafları ekle, gönder. Çıkan storyboard'u indir, sonra buraya dönüp videoya geç.": "Open Gemini. Paste the prompt, add the same photos and send. Download the storyboard, then come back here and continue to video.",
+"Gemini'yi aç. Promptu yapıştır, aynı fotoğrafları ekle, gönder. Her görselden sonra devam yaz. Görselleri indir, sonuncusu storyboard. Sonra buraya dönüp videoya geç.": "Open Gemini. Paste the prompt, add the same photos and send. Type next after each image. Download them all, the last one is the storyboard. Then come back here and continue to video.",
+"Tempoyu ve müziği seç, sonra promptu kopyala.": "Choose the pace and music, then copy the prompt.",
+"Flow'u aç ve Omni'yi seç. Storyboard'u ve bir ürün fotoğrafını ekle, promptu yapıştır, gönder. Videon hazır olunca indir.": "Open Flow and choose Omni. Add the storyboard and one product photo, paste the prompt and send. Download your video when it's ready.",
 "Ne hazırlansın?": "What do you want?",
 "Sadece ürün videosu": "Product video only","Ürün görseli + video": "Product images + video",
-"Bunu fotoğraflarla Gemini'ye ver. Her görselden sonra devam yaz.": "Give this to Gemini with your photos. Type next after each image.",
 "devam": "next",
 "1. görsel, kullanım yerinde": "Image 1, in use","2. görsel, stüdyo": "Image 2, studio","3. görsel, yakın detay": "Image 3, close detail","4. görsel, beyaz zemin": "Image 4, white background","5. görsel, storyboard": "Image 5, storyboard",
 "Demo talep et": "Request a demo",
@@ -313,11 +325,6 @@ const EN={
 "Fotoğraflar bu sayfadan çıkmaz.": "Your photos never leave this page.",
 "Ramazon Soft ana sayfa": "Ramazon Soft home page",
 "Ramazon Soft bağlantıları": "Ramazon Soft links",
-"Google Flow'da Omni'yi seç. Storyboard'u ve ürün fotoğrafını ekle, promptu yapıştır.": "In Google Flow, choose Omni. Add the storyboard and a product photo, then paste the prompt.",
-"Bunu fotoğraflarla ChatGPT veya Gemini'ye ver. Storyboard çıkınca videoya geç.": "Give this to ChatGPT or Gemini with your photos. When the storyboard is ready, continue to video.",
-"Bir iki açı daha eklersen ürün daha doğru çizilir.": "Add one or two more angles for a more accurate product.",
-"Yanlış açı varsa sürükle. Sonra ürününü yaz.": "Drag a photo if its angle is wrong. Then name your product.",
-"Ürününün fotoğraflarını ekle, promptu ben yazayım.": "Add photos of your product and I'll write the prompt.",
 "Kaldır": "Remove",
 "ön": "front",
 "arka": "back",
@@ -694,7 +701,7 @@ function build(){
     if(i<4){const b=document.createElement("b");b.textContent=(ui==="en"?"then type ":"sonra yaz: ")+T("devam");li.append(b)}
     return li}));
   $("out").value=(v("pack")?imageSet():"")+L.join("\n");
-  buildVideo();
+  buildVideo();guide();
 }
 const VSTYLE={
 ugc:"Authentic UGC style, as if a real customer filmed it on a phone. Natural light, slight handheld movement, realistic skin and materials. No glossy studio look.",
@@ -733,10 +740,28 @@ function soundOf(en){
   if(en==="Start")return "Sound: the first natural sound of using it.";
   return t.replace(/Product state: [^.]*\. /,"").replace("if it is still visibly working, its working sound continues softly. Otherwise none.","only what the visible action makes.").replace("if it is visibly working, its working sound continues. Otherwise none.","only what the visible action makes.");
 }
+// Gözcü'nün adımları. Sıradaki adım: [adım no, söz, parlayacak düğme, açılacak site]. Kullanıcı ne yaptıysa oradan devam eder.
+const SITES={Gemini:"https://gemini.google.com/app",Flow:"https://flow.google.com/"};
+const copied={};
+function nextStep(){
+  const open=i=>!$(i).hidden,n=pics.length,done=i=>copied[i]&&copied[i]===$(i).value;
+  if(open("s4"))return done("vout")
+    ?[4,"Flow'u aç ve Omni'yi seç. Storyboard'u ve bir ürün fotoğrafını ekle, promptu yapıştır, gönder. Videon hazır olunca indir.",null,"Flow"]
+    :[4,"Tempoyu ve müziği seç, sonra promptu kopyala.","vcopy"];
+  if(open("s3"))return !done("out")?[3,"Şimdi promptu kopyala.","copy"]
+    :$("pack").value?[3,"Gemini'yi aç. Promptu yapıştır, aynı fotoğrafları ekle, gönder. Her görselden sonra devam yaz. Görselleri indir, sonuncusu storyboard. Sonra buraya dönüp videoya geç.","next","Gemini"]
+    :[3,"Gemini'yi aç. Promptu yapıştır, aynı fotoğrafları ekle, gönder. Çıkan storyboard'u indir, sonra buraya dönüp videoya geç.","next","Gemini"];
+  if(!n)return [1,"Merhaba, ben Gözcü. Ürününün fotoğraflarını ekle, gerisini adım adım anlatacağım."];
+  if(!$("name").value.trim())return n<4?[1,"Güzel. Varsa bir iki açı daha ekle, sonra ürününün adını yaz."]:[2,"Açılar doğru mu, bak. Yanlışsa fotoğrafı sürükle. Sonra ürününün adını yaz."];
+  return [2,"Ne istediğini seç, sonra promptu yaz.","make"];
+}
 function guide(){
-  const open=i=>!$(i).hidden,n=pics.length;
-  const t=open("s4")?"Google Flow'da Omni'yi seç. Storyboard'u ve ürün fotoğrafını ekle, promptu yapıştır.":open("s3")?$("pack").value?"Bunu fotoğraflarla Gemini'ye ver. Her görselden sonra devam yaz.":"Bunu fotoğraflarla ChatGPT veya Gemini'ye ver. Storyboard çıkınca videoya geç.":n?(n<4?"Bir iki açı daha eklersen ürün daha doğru çizilir.":"Yanlış açı varsa sürükle. Sonra ürününü yaz."):"Ürününün fotoğraflarını ekle, promptu ben yazayım.";
-  const g=T(t);if($("guide").textContent!==g)$("guide").textContent=g;
+  const [no,text,btn,site]=nextStep(),g=T(text);
+  if($("guide").textContent!==g)$("guide").textContent=g;
+  $("stepNo").textContent=`${no}/4`;
+  ["make","copy","next","vcopy"].forEach(b=>$(b).classList.toggle("now",b===btn));
+  $("go").hidden=!site;
+  if(site){$("go").href=SITES[site];$("go").textContent=ui==="en"?`Open ${site}`:site==="Flow"?"Flow'u aç":"Gemini'yi aç"}
 }
 // Kişi yazılmadıysa her "Promptu yaz" basışında yeni biri seçilir. Aynı seçim video promptunda da kullanılır.
 const CAST=[
@@ -894,15 +919,15 @@ $("make").onclick=()=>{newCast();newTune();build();$("s3").hidden=false;guide();
 async function copy(from,to,text){
   try{await navigator.clipboard.writeText($(from).value)}
   catch{$(from).select();document.execCommand("copy")}
-  $(to).textContent=text;
+  $(to).textContent=text;copied[from]=$(from).value;guide();
 }
 $("copy").onclick=()=>copy("out","msg",T("Kopyalandı"));
 $("vcopy").onclick=()=>copy("vout","vmsg",T("Kopyalandı"));
 $("next").onclick=()=>{$("s4").hidden=$("promo").hidden=false;guide();$("s4").scrollIntoView({behavior:"smooth"})};
-["len","vstyle","sound","voice"].forEach(i=>$(i).onchange=buildVideo);
-$("say").oninput=buildVideo;
+["len","vstyle","sound","voice"].forEach(i=>$(i).onchange=()=>{buildVideo();guide()});
+$("say").oninput=()=>{buildVideo();guide()};
 // Ritim müzik ister, bu yüzden hızlı tempo seçilince ses de müziğe geçer.
-$("tempo").onchange=()=>{if($("tempo").value==="fast"&&$("sound").value==="natural")document.querySelector('input[name="r-sound"][value="music"]').click();buildVideo()};
+$("tempo").onchange=()=>{if($("tempo").value==="fast"&&$("sound").value==="natural")document.querySelector('input[name="r-sound"][value="music"]').click();buildVideo();guide()};
 
 // Seçim listelerini tıklanabilir düğmelere çevirir. Değer yine listede tutulur.
 document.querySelectorAll(".steps select").forEach(sel=>{
