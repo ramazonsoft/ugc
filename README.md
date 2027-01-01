@@ -1,4 +1,4 @@
-# storyboard-video-prompt
+# ugc
 
 Ürün fotoğraflarından storyboard ve video promptu hazırlar.
 
