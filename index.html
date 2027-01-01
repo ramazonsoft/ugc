@@ -670,7 +670,7 @@ function build(){
   $("s2").hidden=!pics.length;if(!pics.length)$("s3").hidden=$("s4").hidden=$("promo").hidden=true;
   const v=i=>$(i).value.trim(),n=+v("count"),col=topColors(),L=[];
   const cap=v("cap")==="yes";
-  L.push(`Create a ${n}-panel video storyboard featuring the product in the attached photos. The output must be ONE single image that contains all the panels.`);
+  L.push(`Create a ${n}-panel video storyboard featuring the product in the attached photos. The output must be ONE single image that contains all the panels.${v("pack")?"":" Make only this one image. Do not make separate product images before or after it. This is a new task: ignore any earlier request in this chat to make several images step by step."}`);
   L.push("\nPRODUCT\n"+(v("name")||"Identify the product from the photos."));
   if(v("feat"))L.push("Key features: "+v("feat"));
   L.push(pics.length>1?"The photos show the same product from different angles:\n"+[...pics].sort((a,b)=>a.no-b.no).map((p,i)=>`- Photo ${i+1}: ${ANGLE_EN[p.angle]}`).join("\n"):`The photo shows the product from this angle: ${ANGLE_EN[pics[0]?.angle]||"front"}`);
@@ -909,7 +909,7 @@ document.querySelectorAll(".steps select").forEach(sel=>{
   const box=document.createElement("div"),lab=document.querySelector(`label[for=${sel.id}]`);
   box.className="opts";box.setAttribute("role","radiogroup");box.setAttribute("aria-label",lab.textContent);
   const add=(o,to=box)=>{const l=document.createElement("label"),r=document.createElement("input");
-    r.type="radio";r.name="r-"+sel.id;r.value=o.value;r.checked=o.selected;
+    r.type="radio";r.autocomplete="off";r.name="r-"+sel.id;r.value=o.value;r.checked=o.selected;
     r.onchange=()=>{sel.value=r.value;sel.dispatchEvent(new Event("change"))};
     l.append(r,o.textContent);to.append(l)};
   [...sel.children].forEach(c=>{
@@ -931,6 +931,12 @@ document.querySelectorAll(".steps select").forEach(sel=>{
     const r=last.get(show)||show.querySelector("input");r.checked=true;r.onchange();
   };
 }
+// Tarayıcı geri dönünce eski seçimi ve eski promptu kendisi doldurabiliyor. Ekranda seçili olan ile prompt hep aynı olsun.
+document.querySelectorAll("input,select,textarea").forEach(e=>e.autocomplete="off");
+addEventListener("pageshow",()=>setTimeout(()=>{
+  document.querySelectorAll(".steps select").forEach(s=>{const r=document.querySelector(`input[name="r-${s.id}"]:checked`);if(r)s.value=r.value});
+  build();
+}));
 startLang();
 </script>
 </body>
